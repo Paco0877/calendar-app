@@ -52,10 +52,7 @@ export const CalendarPage = () => {
     const newEvent = {
       id: editingEvent ? editingEvent.id : Date.now(),
       date: selectedDate,
-      time: `${eventTime.hours.padStart(2, "0")}:${eventTime.minutes.padStart(
-        2,
-        "0"
-      )}`,
+      time: `${eventTime.hours.padStart(2)}:${eventTime.minutes.padStart(2)}`,
       text: eventText,
     };
 
@@ -96,7 +93,7 @@ export const CalendarPage = () => {
     const { name, value } = e.target;
     setEventTime((prevTime) => ({
       ...prevTime,
-      [name]: value.padStart(2, "0"),
+      [name]: value.padStart(2),
     }));
   };
 
